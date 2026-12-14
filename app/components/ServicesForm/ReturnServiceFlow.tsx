@@ -626,7 +626,7 @@ export function ReturnForm({
                                 }))
                             }
                             type="text"
-                            placeholder="House/Flat Number"
+                            placeholder="House/flat no. and street"
                             className="h-11 w-full rounded-xl border border-slate-200 px-3 text-sm text-slate-800 outline-none"
                         />
 
@@ -701,7 +701,7 @@ export function ReturnForm({
                                 }))
                             }
                             type="text"
-                            placeholder="House/Flat Number"
+                            placeholder="House/flat no. and street"
                             className="h-11 w-full rounded-xl border border-slate-200 px-3 text-sm text-slate-800 outline-none"
                         />
                     </div>

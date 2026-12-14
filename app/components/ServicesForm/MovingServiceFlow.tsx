@@ -332,7 +332,7 @@ export function MovingForm({
                                 fromLocation: { ...s.fromLocation, houseNumber: e.target.value },
                             }))
                         }
-                        placeholder="From House Number"
+                        placeholder="From house/flat no. and street"
                         className="h-11 rounded-xl border border-slate-200 px-3 text-sm text-slate-800 outline-none"
                     />
                     {!originOk && <div className="sm:col-span-2 text-sm text-rose-600">Enter house number and address. Pick address from the dropdown.</div>}
@@ -399,7 +399,7 @@ export function MovingForm({
                                 toLocation: { ...s.toLocation, houseNumber: e.target.value },
                             }))
                         }
-                        placeholder="To House Number"
+                        placeholder="To house/flat no. and street"
                         className="h-11 rounded-xl border border-slate-200 px-3 text-sm text-slate-800 outline-none"
                     />
                     {!destinationOk && <div className="sm:col-span-2 text-sm text-rose-600">Enter house number and address. Pick address from the dropdown.</div>}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
     AddressSuggestion,
     fetchAddressById,
@@ -25,6 +25,21 @@ export function AddressLookupField({
     const [open, setOpen] = useState(false);
     const [loading, setLoading] = useState(false);
     const [searched, setSearched] = useState(false);
+    const inputRef = useRef<HTMLInputElement>(null);
+
+    // After an address is chosen, move the cursor to the house number and
+    // street field that follows, so the customer completes the address.
+    const focusHouseField = () => {
+        setTimeout(() => {
+            const current = inputRef.current;
+            if (!current) return;
+            const inputs = Array.from(document.querySelectorAll<HTMLInputElement>("input"));
+            const next = inputs
+                .slice(inputs.indexOf(current) + 1)
+                .find((el) => /house|flat/i.test(el.placeholder) && !el.disabled);
+            if (next && !next.value) next.focus();
+        }, 50);
+    };
 
     useEffect(() => {
         const q = value.trim();
@@ -75,6 +90,7 @@ export function AddressLookupField({
     return (
         <div className="relative">
             <input
+                ref={inputRef}
                 value={value}
                 onChange={(e) => {
                     onValueChange(e.target.value);
@@ -98,6 +114,7 @@ export function AddressLookupField({
                                         const full = sug.result ?? (await fetchAddressById(sug.id));
                                         if (!full) return;
                                         onSelectAddress(full);
+                                        focusHouseField();
                                         setOpen(false);
                                         setUkSuggestions([]);
                                         setSearched(false);
@@ -135,6 +152,7 @@ export function AddressLookupField({
                                         onMouseDown={(e) => e.preventDefault()}
                                         onClick={() => {
                                             onSelectAddress(sug);
+                                            focusHouseField();
                                             setOpen(false);
                                             setSuggestions([]);
                                             setSearched(false);
