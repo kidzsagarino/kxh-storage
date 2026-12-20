@@ -3,7 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { prisma } from "@/src/lib/prisma";
 import { assertInvoiceAdmin } from "@/app/lib/invoices/auth";
-import { invoicePdf } from "@/app/lib/invoices/pdf";
+import { getInvoicePaymentUrl } from "@/app/lib/invoices/payment-url";
+import { invoicePdfWithPayment } from "@/app/lib/invoices/pdf-with-payment";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -60,7 +61,13 @@ export async function GET(
     }
 
     // Generate PDF using the existing invoice template.
-    const pdfBytes = await invoicePdf(invoice);
+    const paymentUrl =
+      getInvoicePaymentUrl(invoice.id);
+
+    const pdfBytes = await invoicePdfWithPayment(
+      invoice,
+      paymentUrl
+    );
 
     // Make the manually entered invoice number safe for filenames.
     const safeInvoiceNumber = invoice.invoiceNumber
