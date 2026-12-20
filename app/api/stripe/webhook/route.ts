@@ -6,6 +6,9 @@ import { sendEmail } from "@/app/lib/resend";
 import {
     handleStorageBillingWebhook,
 } from "@/app/lib/billing/billing-webhook";
+import {
+    handleInvoicePayment,
+} from "@/app/lib/invoices/payment-webhook";
 
 import { sendReceipt } from "@/app/lib/order/send-order-receipt";
 
@@ -161,6 +164,15 @@ export async function POST(req: Request) {
         }
         case "checkout.session.completed": {
             const session = event.data.object as Stripe.Checkout.Session;
+
+            if (
+                session.metadata?.paymentType ===
+                "MANUAL_INVOICE"
+            ) {
+                await handleInvoicePayment(event);
+
+                break;
+            }
 
             if (
                 session.metadata?.paymentType ===
@@ -421,6 +433,16 @@ export async function POST(req: Request) {
              * These events belong to the new
              * monthly storage billing flow only.
              */
+
+            if (
+                session.metadata?.paymentType ===
+                "MANUAL_INVOICE"
+            ) {
+                await handleInvoicePayment(event);
+
+                break;
+            }
+
             if (
                 session.metadata?.paymentType ===
                 "STORAGE_BILLING"
